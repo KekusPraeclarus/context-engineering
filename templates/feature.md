@@ -15,4 +15,8 @@ description: Template for creating a feature PRD (Product Requirements Document)
 
 ## Edge Cases & Constraints
 
+## Security & Trust Boundaries
+
+## Context References
+
 ## Specific Requirements

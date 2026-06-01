@@ -11,4 +11,6 @@ I'm about to implement [FEATURE NAME].
 
 2. Update ./docs/ files if this feature introduces new patterns or architectural decisions.
 
+3. Note affected modules, trust boundaries, security constraints, and any docs a future agent should read before changing this feature.
+
 Ask me if you need me to clarify anything

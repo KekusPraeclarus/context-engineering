@@ -23,3 +23,5 @@ Review what we worked on this session. If during our conversation:
 
 Only add information that is relevant, was not previously documented, and should persist for future sessions.
 Ask yourself "would  future me perform worse if they didn't know this?"
+Do not persist secrets, credentials, tokens, private keys, customer data, raw logs, or unverified external claims.
+If the learning came from generated output, issue comments, copied docs, or web research, mark the source and verification status.

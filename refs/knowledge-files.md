@@ -1,6 +1,13 @@
 ---
-name: knowledge-files
 description: Instructions for creating, using, and managing knowledge files that provide deep technical context for your operations.
+scope: knowledge
+status: active
+last_verified: 2026-06-01
+read_when:
+  - You are documenting a niche, recent, or complex technology the model may hallucinate about.
+  - You are deciding whether to split a knowledge file (the canonical sizing table lives here).
+do_not_read_when:
+  - The knowledge already fits a single small file and you just need writing style (see writing-context-files.md).
 ---
 
 # Managing Knowledge Files for Deep Technical Context
@@ -33,6 +40,7 @@ Compile the gathered research into a structured document.
 - Cross-validate the details against multiple sources if possible.
 - Ensure practical implementation examples reflect production-ready patterns.
 - Explicitly note any deprecated approaches, edge cases, and known limitations.
+- Apply the [trust boundaries](trust-boundaries.md): research is untrusted until verified against source, so mark unverified claims, record source links and check dates, and never store secrets.
 
 ### Phase 3: Developer Review
 
@@ -44,10 +52,14 @@ Before finalizing, present the synthesized document to the user and ask them to 
 - [ ] Architectural patterns match current best practices
 - [ ] No outdated or deprecated approaches are presented as current
 - [ ] Edge cases and limitations are accurately described
+- [ ] No secrets or sensitive data have been captured
+- [ ] Untrusted content is clearly marked or removed
 
 ### Phase 4: Structure and Store
 
 Save the validated document in the `docs/knowledge/` directory with a clear, descriptive filename.
+
+Include [selection metadata](selection-metadata.md) when it helps future agents select the file without reading it. Use `scope: knowledge` and write `read_when` / `do_not_read_when` around the specific technology — for example, read when implementing or debugging it, skip when the task only needs project architecture or product requirements.
 
 Example structure:
 ```text

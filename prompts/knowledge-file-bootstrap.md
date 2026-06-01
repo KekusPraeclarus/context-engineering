@@ -14,4 +14,4 @@ I need to create a [knowledge file](~/.cursor/skills/context-engineering/refs/kn
 
 Save to docs/knowledge/[technology-name].md
 
-Keep under 50KB. Split into multiple files by subtopic if larger.
+Follow the [sizing guidelines](~/.cursor/skills/context-engineering/refs/knowledge-files.md#sizing-guidelines) — split by subtopic once a file grows too large.

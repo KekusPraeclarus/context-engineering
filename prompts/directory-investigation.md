@@ -12,7 +12,10 @@ Analyse the architecture of [DIRECTORY] and its subdirectories:
 3. Document dependencies and their purposes
 4. Note naming conventions and code organisation
 5. Flag any gotchas or non-obvious behaviours
+6. Flag security-sensitive boundaries, trust assumptions, and data exposure risks
+7. Note when an agent should and should not read this document
 
 Create or update a ./docs/architecture/ file capturing this knowledge.
 Include the module's purpose, architectural decisions, and common patterns.
+Add concise frontmatter when it helps future agents decide whether to read the file.
 If unsure of something, ask me rather than make assumptions

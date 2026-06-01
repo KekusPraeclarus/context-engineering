@@ -1,6 +1,12 @@
 ---
-name: architecture-decision-records
 description: Full guide to Architecture Decision Records — when to write them, template, numbering, lifecycle, and relationship to context files.
+scope: decision
+status: active
+last_verified: 2026-06-01
+read_when:
+  - You made or are about to make a significant decision that someone may later question, and need to record why.
+do_not_read_when:
+  - You are documenting current conventions rather than the history of a choice (see writing-context-files.md and context-file-hierarchy.md).
 ---
 
 # Architecture Decision Records

@@ -41,9 +41,9 @@ This creates commands like `/adr-creation`, `/session-learning`, etc.
 #### Available commands
 
 - **`/adr-creation`** - Create an Architecture Decision Record after making a significant technical decision. *Requires: decision summary.*
-  > /adr-creation we added <feature> because <reason>. We chose this instead of <alternative> because <reason>
+  > /adr-creation we added {{feature}} because {{reason}}. We chose this instead of {{alternative}} because {{reason}}
 - **`/adr-maintenance`** - Review and update ADRs to ensure they reflect the current codebase.
-- **`/context-maintenance`** - Audit and update all context files after major refactors.
+- **`/context-maintenance`** - Audit context freshness, contradictions, selection quality, and trust boundaries.
 - **`/directory-investigation`** - Analyze and document an unfamiliar area of the codebase. *Requires: directory path.*
   > /directory-investigation `packages/onchain`
 - **`/feature-context-setup`** - Bootstrap documentation for a new feature. *Requires: feature name.*

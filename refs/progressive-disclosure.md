@@ -1,6 +1,14 @@
 ---
-name: progressive-disclosure
 description: Structuring large knowledge domains as traversable graphs with progressive disclosure so agents load only the context that directly informs the current task.
+scope: knowledge
+status: active
+last_verified: 2026-06-01
+read_when:
+  - A knowledge domain spans many interconnected files and a flat list forces loading too much.
+  - You are designing an index, MOC, or context graph.
+do_not_read_when:
+  - You only need per-file sizing or splitting thresholds (see token-efficiency.md and the sizing table in knowledge-files.md).
+  - A single focused file suffices.
 ---
 
 # Progressive Disclosure & Context Graphs
@@ -128,7 +136,7 @@ When structuring project knowledge:
 
 - Knowledge domains with more than ~5 interconnected files
 - Context that serves multiple different task types (the same domain, different entry points)
-- Domains where loading everything would exceed ~30KB of context
+- Domains big enough that loading everything at once would blow a comfortable token budget (see the [sizing guidelines](knowledge-files.md#sizing-guidelines))
 - Situations where the agent repeatedly loads irrelevant context alongside relevant content
 
 For smaller, focused knowledge areas, a single well-structured file with clear sections is still the right choice. Don't over-engineer context that fits comfortably in one document.
