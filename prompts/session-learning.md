@@ -1,27 +1,33 @@
 ---
 name: session-learning
-description: Run at the end of productive sessions to capture new knowledge.
+description: Run at the end of a productive session to keep the new knowledge.
 ---
 
 # Session Learning
 
-Review what we worked on this session. If during our conversation:
+Review the work of this session. Look for these events:
 
-- You learned something new about the project
-- I corrected you on a specific implementation detail
-- I corrected source code you generated
-- You struggled to find specific information
-- You had to infer details about the project structure
+- You learned something new about the project.
+- I corrected you on an implementation detail.
+- I corrected source code that you wrote.
+- You had difficulty to find information.
+- You had to infer a detail about the project structure.
 
-...update the appropriate context files:
+For each event, update the correct context file:
 
-- Project-wide knowledge → ./docs/
-- Subdomain-specific → ./docs/architecture/ in the relevant file
-- Technical knowledge → docs/knowledge/
-- Feature requirements → docs/requirements/
-- Significant decisions → docs/decisions/ (create an ADR if we made a notable technical or architectural choice during this session)
+- Project knowledge goes to ./docs/.
+- Knowledge about one subdomain goes to the correct file in ./docs/architecture/.
+- Knowledge about a technology goes to docs/knowledge/.
+- Feature requirements go to docs/requirements/.
+- A significant decision goes to docs/decisions/ as an ADR. See [ADR creation](./adr-creation.md).
+- A new property that must always hold goes to docs/INVARIANTS.md if that file exists. Update the status of the affected row, or add a new invariant.
 
-Only add information that is relevant, was not previously documented, and should persist for future sessions.
-Ask yourself "would  future me perform worse if they didn't know this?"
-Do not persist secrets, credentials, tokens, private keys, customer data, raw logs, or unverified external claims.
-If the learning came from generated output, issue comments, copied docs, or web research, mark the source and verification status.
+Then empty ops/gotchas.md if it exists. See [capture-on-surprise](~/.cursor/skills/context-engineering/refs/capture-on-surprise.md). Move each entry to one of the homes above. Delete each entry that earns no home. For each entry of high severity, add a recall probe to ops/context-probes.md. Entries of high severity include destructive commands, and misleading names on code that moves funds or writes irreversible state.
+
+Add information only when it is relevant, new, and useful to a later session. For each candidate, ask this question: would a later agent do worse work without this fact? If the answer is no, add nothing.
+
+Prefer to correct a stale file over adding a new one. A second file on the same topic splits the knowledge and makes both files less reliable.
+
+Keep secrets, credentials, tokens, private keys, customer data, raw logs, and unverified external claims out of every file. If the knowledge came from generated output, an issue comment, a copied doc, or web research, record the source and the verification status.
+
+Finish with a list of the files that you changed, and one line for each fact that you kept.

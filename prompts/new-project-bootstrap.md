@@ -1,36 +1,36 @@
 ---
 name: new-project-bootstrap
-description: Run when setting up context engineering for a new project.
+description: Run to set up context engineering for a new project.
 ---
 
 # New Project Bootstrap
 
-Analyse this codebase and create initial context files:
+Analyse this codebase and write the first context files.
 
-1. Create ./docs/ with:
-   - `TECHNICAL-SPEC.md` - North star, deliverables, tech stack, open questions/decisions
-   - `ARCHITECTURE.md` - Architecture overview, high-level directory tree, system boundaries.
-   - `README.md` - Context map and agent entry point. Explain what to read first, what to read only when needed, and how to keep these files [updated](context-maintenance.md).
+1. Create ./docs/ with these files. Start each one from its template.
+   - README.md: the context map and the entry point for an agent. Use the [context map template](~/.cursor/skills/context-engineering/templates/context-map.md). State what to read first, what to read only when needed, and what to leave alone.
+   - ARCHITECTURE.md: the system overview, the directory tree, and the boundaries. Use the [architecture template](~/.cursor/skills/context-engineering/templates/architecture.md).
+   - TECHNICAL-SPEC.md: the goal, the deliverables, the stack, and the open questions. Use the [technical spec template](~/.cursor/skills/context-engineering/templates/technical-spec.md).
 
-   These docs' structures can be flexible - adapt it on a project-by-project basis. Include any sections that you think you'd find useful if you were reading this project for the first time.
+   Adapt each structure to the project. Add each section that helps a reader who sees the project for the first time. Delete each section that stays empty.
 
-2. For each major subdirectory, create ./docs/architecture/[comprehensive-name].md files with:
-   - Module purpose and responsibility
-   - Design patterns used
-   - Key abstractions
-   - Important source files to inspect before editing
-   - Known gotchas and security-sensitive boundaries
+2. For each major subdirectory, create ./docs/architecture/[name].md with:
+   - The purpose of the module.
+   - The design patterns in use.
+   - The key abstractions.
+   - The source files to read before an edit.
+   - The known traps and the security-sensitive boundaries.
 
-   Keep the architecture directory organised with a concise index file. Ensure that a fresh session can easily find what it's looking for
+   Keep ./docs/architecture/ in order with a short index file. Make sure a new session can find the correct file quickly.
 
-3. Add lightweight frontmatter to important docs when useful:
-   - `description`
-   - `scope`
-   - `status`
-   - `last_verified`
-   - `read_when`
-   - `do_not_read_when`
+3. Add frontmatter to each important doc, as [the conventions](~/.cursor/skills/context-engineering/refs/conventions.md#frontmatter) set out. Give each entry in the context map the condition to read it.
 
-4. Identify any niche technologies that need [knowledge files](./knowledge-file-bootstrap.md) and list them for manual research.
+4. Find each niche technology that needs a [knowledge file](./knowledge-file-bootstrap.md). List them for research.
 
-Do not include secrets, credentials, tokens, private keys, or customer data in context files.
+5. If the project moves funds, applies access control, or has correctness properties where a small fault is expensive, create docs/INVARIANTS.md. See [invariants bootstrap](./invariants-bootstrap.md). Skip this step for CRUD work, prototypes, and UI work.
+
+Write what the code shows. Mark each statement that you infer, and each question that you cannot answer from the code, as open. An invented fact in a context file is worse than a gap, because a later agent trusts it.
+
+Keep secrets, credentials, tokens, private keys, and customer data out of every context file.
+
+Finish with the list of files that you created, and the list of open questions for me.

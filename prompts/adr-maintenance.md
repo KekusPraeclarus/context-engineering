@@ -1,15 +1,17 @@
 ---
 name: adr-maintenance
-description: Run periodically alongside context maintenance, or after major refactors.
+description: Run with context maintenance at regular intervals, or after a large refactor.
 ---
 
 # ADR Maintenance
 
-Review all Architecture Decision Records in docs/decisions/:
+Review each Architecture Decision Record in docs/decisions/.
 
-1. Load all ADRs and their current statuses
-2. For each accepted ADR, check whether the decision still holds by comparing against the actual codebase
-3. Flag any ADRs where the codebase has drifted from the decision to ./ops/NOTES.md
-4. Mark ADRs as deprecated if the relevant feature or pattern no longer exists
-5. Identify decisions that have been informally superseded but lack a replacement ADR -- create one if appropriate
-6. Verify that ./docs/ files are consistent with all accepted ADRs
+1. Read all ADRs and their current status.
+2. For each accepted ADR, compare the decision against the code. Find out if the decision still holds.
+3. Write each ADR that the code no longer obeys to ./ops/NOTES.md. Give the file and the symbol that shows the drift.
+4. Set the status to deprecated for each ADR whose feature or pattern no longer exists.
+5. Find each decision that a later decision replaced without a new ADR. Create the replacement ADR when the decision is significant.
+6. Make sure each file in ./docs/ agrees with all accepted ADRs.
+
+Drift has two causes. Either the code is wrong, or the ADR is stale. State which cause applies to each drift that you find. Change no code in this pass.
